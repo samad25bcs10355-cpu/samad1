@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dog Gallery</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background-color: #fffaf0;
+      }
+      .header {
+        background-color: #f4a460;
+        padding: 10px 20px;
+      }
+      .header h1 {
+        margin: 0;
+        font-size: 1.5em;
+        color: #4b3832;
+      }
+      .gallery-container {
+        padding: 20px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+        justify-items: center;
+      }
+      .gallery-item img {
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <h1>Dog Breeds Gallery</h1>
+    </div>
+
+    <div class="gallery-container">
+      <div class="gallery-item">
+        <img
+          src="https://images.unsplash.com/photo-1587300003388-59208cc962cb"
+          alt="Siberian Husky"
+        />
+      </div>
+      <div class="gallery-item">
+        <img
+          src="https://images.unsplash.com/photo-1544568100-847a948585b9"
+          alt="Beagle"
+        />
+      </div>
+      <div class="gallery-item">
+        <img
+          src="https://images.unsplash.com/photo-1575425186775-b8de9a427e67"
+          alt="Corgi"
+        />
+      </div>
+      <div class="gallery-item">
+        <img
+          src="https://images.unsplash.com/photo-1517423440428-a5a00ad493e8"
+          alt="Pug"
+        />
+      </div>
+      <div class="gallery-item">
+        <img
+          src="https://images.unsplash.com/photo-1583511655826-05700442982c"
+          alt="Bulldog"
+        />
+      </div>
+      <div class="gallery-item">
+        <img
+          src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b"
+          alt="Dalmatian"
+        />
+      </div>
+    </div>
+  </body>
+</html>

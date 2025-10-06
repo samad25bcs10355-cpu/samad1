@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Earth & Moon</title>
+  <style>
+    :root{
+      --size: min(70vmin,600px);
+      --earth-size: calc(var(--size) * 0.22);
+      --moon-size: calc(var(--earth-size) * 0.28);
+      --orbit-radius: calc(var(--size) * 0.36);
+      --orbit-duration: 8s;
+      --bg: #000;
+    }
+    html,body{height:100%;margin:0;background:var(--bg);display:flex;align-items:center;justify-content:center}
+    .scene{width:var(--size);height:var(--size);position:relative}
+    .earth{width:var(--earth-size);height:var(--earth-size);border-radius:50%;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+      background: radial-gradient(circle at 30% 25%, #86e3ff 0%, #0b78b0 45%, #074f7a 100%);
+      box-shadow: 0 0 40px rgba(0,120,200,0.25), inset 0 -8px 18px rgba(0,0,0,0.25);
+    }
+
+    /* Orbit container */
+    .orbit{position:absolute;left:50%;top:50%;width:calc(var(--orbit-radius) * 2);height:calc(var(--orbit-radius) * 2);transform:translate(-50%,-50%);border-radius:50%;
+      animation: spin var(--orbit-duration) linear infinite;}
+    .moon{width:var(--moon-size);height:var(--moon-size);border-radius:50%;position:absolute;left:50%;top:0;transform:translate(-50%,-50%);
+      background: #fff;box-shadow: 0 6px 18px rgba(255,255,255,0.06), inset -4px -6px 10px rgba(0,0,0,0.08);
+    }
+    .orbit::before{content:'';position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,255,255,0.03);pointer-events:none}
+    @keyframes spin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+    @media (max-width:420px){:root{--size:86vmin}}
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="earth" aria-hidden="true"></div>
+    <div class="orbit" aria-hidden="true">
+      <div class="moon" aria-label="Moon"></div>
+    </div>
+  </div>
+</body>
+</html>
